@@ -1,0 +1,809 @@
+
+
+/* =========================================
+   FAMILY COOKBOOK
+   American Red, White & Blue Theme
+   ========================================= */
+
+
+/* =========================================
+   GENERAL PAGE STYLING
+   ========================================= */
+
+body {
+    background-color: #182536;
+    color: #f1f4f8;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: inherit;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: #8ebeff;
+}
+
+a:hover {
+    color: #c5ddff;
+}
+
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar {
+    background-color: #102b50;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    color: #ffffff !important;
+    margin-left: 12px;
+}
+
+.navbar .nav-link:hover {
+    color: #c5ddff !important;
+}
+
+
+/* =========================================
+   THEME TOGGLE BUTTON
+   ========================================= */
+
+#theme-toggle {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    padding: 6px 12px;
+    margin-right: 18px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#theme-toggle:hover {
+    background-color: #ffffff;
+    color: #102b50;
+}
+
+
+/* =========================================
+   WELCOME / PAGE BANNERS
+   ========================================= */
+
+.welcome-section {
+    background-color: #17477e;
+    color: #ffffff;
+    padding: 45px 25px;
+    border-radius: 8px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.welcome-section h1,
+.welcome-section h2,
+.welcome-section p {
+    color: #ffffff;
+}
+
+.welcome-section h1 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
+
+.section-heading {
+    border-bottom: 3px solid #c62835;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   RECIPE CARDS
+   ========================================= */
+
+.recipe-card {
+    background-color: #23466f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.recipe-card .card-body {
+    background-color: #23466f;
+    color: #ffffff;
+    padding: 20px;
+}
+
+.recipe-card h3,
+.recipe-card h4,
+.recipe-card h5,
+.recipe-card p,
+.recipe-card strong {
+    color: #ffffff;
+}
+
+.recipe-card .card-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.recipe-card .card-text {
+    color: #e0e9f3;
+}
+
+.recipe-card a {
+    color: #ffffff;
+}
+
+.recipe-card a:hover {
+    color: #c5ddff;
+}
+
+
+/* =========================================
+   RECIPE LABELS
+   ========================================= */
+
+.recipe-label {
+    background-color: #c62835;
+    color: #ffffff;
+    padding: 10px 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* =========================================
+   RECIPE IMAGES
+   ========================================= */
+
+.recipe-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.recipe-image-placeholder {
+    background-color: #405570;
+    color: #ffffff;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.recipe-detail-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.btn-outline-success {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.btn-outline-success:hover {
+    background-color: #c62835;
+    border-color: #c62835;
+    color: #ffffff;
+}
+
+.welcome-section .btn-outline-success {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.welcome-section .btn-outline-success:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #17477e;
+}
+
+.btn-primary {
+    background-color: #c62835;
+    border-color: #c62835;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #a91f2b;
+    border-color: #a91f2b;
+}
+
+
+/* =========================================
+   RECIPE LIST SEARCH AND FILTERS
+   ========================================= */
+
+.form-control,
+.form-select {
+    background-color: #293b52;
+    color: #ffffff;
+    border: 1px solid #60758f;
+}
+
+.form-control::placeholder {
+    color: #bdc9d7;
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #293b52;
+    color: #ffffff;
+    border-color: #8ebeff;
+    box-shadow: 0 0 0 0.2rem rgba(142, 190, 255, 0.2);
+}
+
+.form-select option {
+    background-color: #293b52;
+    color: #ffffff;
+}
+
+.recipe-author {
+    color: #d2deeb;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   RECIPE DETAIL PAGE
+   ========================================= */
+
+.recipe-detail-heading {
+    padding-bottom: 15px;
+    border-bottom: 3px solid #c62835;
+}
+
+.recipe-detail-heading h1 {
+    font-weight: bold;
+}
+
+.recipe-detail-heading .recipe-author {
+    color: #b9c9dc;
+}
+
+.recipe-description {
+    font-size: 1.05rem;
+}
+
+.recipe-notes {
+    background-color: #293b52;
+    border-left: 4px solid #c62835;
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.recipe-notes h3 {
+    margin-bottom: 12px;
+}
+
+.instruction-step {
+    background-color: #293b52;
+    border-radius: 6px;
+    padding: 18px 20px;
+    border-left: 4px solid #17477e;
+}
+
+.instruction-step h5 {
+    color: #8ebeff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.instruction-step p {
+    margin-bottom: 0;
+}
+
+.recipe-detail-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.recipe-detail-sidebar .card-body {
+    padding: 20px;
+}
+
+.recipe-detail-sidebar hr {
+    border-color: #9aafc7;
+    opacity: 0.6;
+}
+
+.ingredient-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.ingredient-item:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   PROFILE PAGE
+   ========================================= */
+
+/* Main profile information card */
+
+.profile-header {
+    background-color: #23466f;
+    color: #ffffff;
+    border: 1px solid #405f80;
+    border-radius: 12px;
+}
+
+.profile-header .card-body {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+.profile-header h1,
+.profile-header h2,
+.profile-header h3,
+.profile-header h4,
+.profile-header p,
+.profile-header strong {
+    color: #ffffff;
+}
+
+/* Profile statistics cards */
+
+.profile-stat-card {
+    background-color: #23466f;
+    color: #ffffff;
+    border: 1px solid #405f80;
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.profile-stat-card h3,
+.profile-stat-card h4,
+.profile-stat-card p {
+    color: #ffffff;
+}
+
+.profile-stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Profile picture placeholder */
+
+.profile-picture-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #c62835;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+    background-color: #10213a;
+    color: #ffffff;
+    padding: 22px 10px;
+    margin-top: 50px;
+}
+
+.footer p {
+    margin-bottom: 0;
+}
+
+.footer small {
+    color: #c5d2e2;
+}
+
+
+/* =========================================
+   LIGHT MODE
+   ========================================= */
+
+body.light-mode {
+    background-color: #e8eef5;
+    color: #182536;
+}
+
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4,
+.light-mode h5,
+.light-mode h6 {
+    color: #182536;
+}
+
+.light-mode a {
+    color: #17477e;
+}
+
+.light-mode a:hover {
+    color: #c62835;
+}
+
+
+/* Light mode navbar */
+
+.light-mode .navbar {
+    background-color: #102f59;
+}
+
+
+/* Light mode theme toggle */
+
+.light-mode #theme-toggle {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.light-mode #theme-toggle:hover {
+    background-color: #ffffff;
+    color: #102f59;
+}
+
+
+/* Light mode banners */
+
+.light-mode .welcome-section {
+    background-color: #24558b;
+}
+
+.light-mode .welcome-section h1,
+.light-mode .welcome-section h2,
+.light-mode .welcome-section p {
+    color: #ffffff;
+}
+
+
+/* Light mode section headings */
+
+.light-mode .section-heading {
+    border-bottom-color: #c62835;
+}
+
+
+/* Light mode recipe cards */
+
+.light-mode .recipe-card {
+    background-color: #23466f;
+    color: #ffffff;
+}
+
+.light-mode .recipe-card .card-body {
+    background-color: #23466f;
+    color: #ffffff;
+}
+
+.light-mode .recipe-card h3,
+.light-mode .recipe-card h4,
+.light-mode .recipe-card h5,
+.light-mode .recipe-card p,
+.light-mode .recipe-card strong {
+    color: #ffffff;
+}
+
+.light-mode .recipe-card .card-text {
+    color: #e0e9f3;
+}
+
+.light-mode .recipe-card a {
+    color: #ffffff;
+}
+
+.light-mode .recipe-card a:hover {
+    color: #c5ddff;
+}
+
+
+/* Light mode image placeholders */
+
+.light-mode .recipe-image-placeholder {
+    background-color: #d5e0ed;
+    color: #182536;
+}
+
+
+/* Light mode buttons */
+
+.light-mode .btn-outline-success {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.light-mode .btn-outline-success:hover {
+    background-color: #c62835;
+    border-color: #c62835;
+    color: #ffffff;
+}
+
+.light-mode .welcome-section .btn-outline-success {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.light-mode .welcome-section .btn-outline-success:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #24558b;
+}
+
+
+/* Light mode search and filters */
+
+.light-mode .form-control,
+.light-mode .form-select {
+    background-color: #ffffff;
+    color: #182536;
+    border-color: #9aafc7;
+}
+
+.light-mode .form-control::placeholder {
+    color: #66788d;
+}
+
+.light-mode .form-control:focus,
+.light-mode .form-select:focus {
+    background-color: #ffffff;
+    color: #182536;
+    border-color: #24558b;
+    box-shadow: 0 0 0 0.2rem rgba(36, 85, 139, 0.2);
+}
+
+.light-mode .form-select option {
+    background-color: #ffffff;
+    color: #182536;
+}
+
+.light-mode .recipe-author {
+    color: #d2deeb;
+}
+
+
+/* Light mode recipe detail */
+
+.light-mode .recipe-detail-heading {
+    border-bottom-color: #c62835;
+}
+
+.light-mode .recipe-detail-heading .recipe-author {
+    color: #53677f;
+}
+
+.light-mode .recipe-notes {
+    background-color: #ffffff;
+    border-left-color: #c62835;
+}
+
+.light-mode .instruction-step {
+    background-color: #ffffff;
+    border-left-color: #24558b;
+}
+
+.light-mode .instruction-step h5 {
+    color: #24558b;
+}
+
+.light-mode .recipe-detail-sidebar hr {
+    border-color: #9aafc7;
+}
+
+.light-mode .ingredient-item {
+    border-bottom-color: rgba(24, 37, 54, 0.2);
+}
+
+
+/* Light mode profile page */
+
+.light-mode .profile-header {
+    background-color: #ffffff;
+    color: #182536;
+    border-color: #cbd5e1;
+}
+
+.light-mode .profile-header .card-body {
+    background-color: transparent;
+    color: #182536;
+}
+
+.light-mode .profile-header h1,
+.light-mode .profile-header h2,
+.light-mode .profile-header h3,
+.light-mode .profile-header h4,
+.light-mode .profile-header p,
+.light-mode .profile-header strong {
+    color: #182536;
+}
+
+.light-mode .profile-stat-card {
+    background-color: #ffffff;
+    color: #182536;
+    border-color: #cbd5e1;
+}
+
+.light-mode .profile-stat-card h3,
+.light-mode .profile-stat-card h4,
+.light-mode .profile-stat-card p,
+.light-mode .profile-stat-card .stat-number {
+    color: #182536;
+}
+
+
+/* Light mode footer */
+
+.light-mode .footer {
+    background-color: #102f59;
+    color: #ffffff;
+}
+
+.light-mode .footer small {
+    color: #c5d2e2;
+}
+
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .navbar-brand {
+        font-size: 1.05rem;
+    }
+
+    #theme-toggle {
+        margin-right: 10px;
+        font-size: 0.75rem;
+        padding: 5px 8px;
+    }
+
+    .recipe-detail-sidebar {
+        position: static;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .welcome-section {
+        padding: 30px 18px;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .recipe-card img,
+    .recipe-image-placeholder {
+        height: 180px;
+    }
+
+    .recipe-detail-heading h1 {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+/* =========================================
+   RECIPE CREATION FORM
+   ========================================= */
+
+.recipe-form-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #23466f;
+    border-radius: 12px;
+    color: white;
+}
+
+.recipe-form-container h3 {
+    color: white;
+    border-bottom: 2px solid #c62835;
+    padding-bottom: 12px;
+}
+
+.recipe-form-container .form-label {
+    font-weight: 600;
+    color: white;
+}
+
+.recipe-form-container input,
+.recipe-form-container textarea,
+.recipe-form-container select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #8297ae;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    color: #182536;
+}
+
+.recipe-form-container textarea {
+    min-height: 120px;
+}
+
+.recipe-form-container input[type="file"] {
+    background-color: transparent;
+    color: white;
+}
+
+body.light-mode .recipe-form-container {
+    background-color: #ffffff;
+    color: #182536;
+    border: 1px solid #cbd5e1;
+}
+
+body.light-mode .recipe-form-container h3,
+body.light-mode .recipe-form-container .form-label {
+    color: #182536;
+}
+
+body.light-mode .recipe-form-container input[type="file"] {
+    color: #182536;
+}

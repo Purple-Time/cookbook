@@ -1,0 +1,274 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>All Recipes | My Family Cookbook</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'recipes/style.css' %}?v=100">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <button id="theme-toggle" onclick="toggleTheme()">
+                Switch to Light Mode
+            </button>
+
+            <a class="navbar-brand" href="{% url 'home' %}">
+                Faber-Ibbetson Family Cookbook
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'recipe_list' %}">
+                            All Recipes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'create_recipe' %}">
+                            Create Recipe
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+
+    <!-- Page heading -->
+    <header class="welcome-section text-center">
+        <div class="container">
+            <h1>A World of Recipes from Our Family</h1>
+            <p>Find your favorite meals!</p>
+        </div>
+    </header>
+
+
+    <main class="container my-5">
+
+        <!-- Search and filters -->
+        <section class="mb-5">
+            <form method="GET" action="{% url 'recipe_list' %}">
+                <div class="row g-3 align-items-end">
+
+                    <!-- Search -->
+                    <div class="col-lg-4 col-md-6">
+                        <label for="search" class="form-label">
+                            Search recipes
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="search"
+                            name="search"
+                            placeholder="Recipe or contributor name..."
+                            value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <!-- Contributor filter -->
+                    <div class="col-lg-3 col-md-6">
+                        <label for="author" class="form-label">
+                            Contributor
+                        </label>
+
+                        <select class="form-select" id="author" name="author">
+                            <option value="">All contributors</option>
+
+                            {% for contributor in contributors %}
+                                <option
+                                    value="{{ contributor.id }}"
+                                    {% if selected_author == contributor.id|stringformat:"s" %}selected{% endif %}
+                                >
+                                    {{ contributor.first_name }} {{ contributor.last_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Sorting -->
+                    <div class="col-lg-3 col-md-6">
+                        <label for="sort" class="form-label">
+                            Sort by
+                        </label>
+
+                        <select class="form-select" id="sort" name="sort">
+                            <option value="alphabetical"
+                                {% if sort_by == 'alphabetical' %}selected{% endif %}>
+                                A–Z
+                            </option>
+
+                            <option value="alphabetical_desc"
+                                {% if sort_by == 'alphabetical_desc' %}selected{% endif %}>
+                                Z–A
+                            </option>
+
+                            <option value="newest"
+                                {% if sort_by == 'newest' %}selected{% endif %}>
+                                Newest first
+                            </option>
+
+                            <option value="oldest"
+                                {% if sort_by == 'oldest' %}selected{% endif %}>
+                                Oldest first
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="col-lg-2 col-md-6">
+                        <button type="submit"
+                                class="btn btn-outline-success w-100">
+                            Apply
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+
+
+        <!-- Recipe results -->
+        <section>
+
+            <div class="section-heading mb-4">
+                <h2>Our Recipes</h2>
+                <p>Browse the collection and discover something delicious.</p>
+            </div>
+
+            <div class="row g-4">
+
+                {% for recipe in recipes %}
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="card recipe-card h-100">
+
+                            {% if recipe.recipe_photo %}
+                                <img
+                                    src="{{ recipe.recipe_photo.url }}"
+                                    class="card-img-top recipe-image"
+                                    alt="{{ recipe.title }}"
+                                >
+                            {% else %}
+                                <div class="recipe-image-placeholder">
+                                    No image available
+                                </div>
+                            {% endif %}
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    {{ recipe.title }}
+                                </h5>
+
+                                <p class="card-text">
+                                    {{ recipe.description }}
+                                </p>
+
+                                <p class="recipe-author small">
+                                    By {{ recipe.author.first_name }}
+                                    {{ recipe.author.last_name }}
+                                </p>
+
+                                <a
+                                    href="{% url 'recipe_detail' recipe.id %}"
+                                    class="btn btn-outline-success"
+                                >
+                                    View Recipe
+                                </a>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="col-12 text-center py-5">
+                        <h4>No recipes found</h4>
+                        <p>Try changing your search or filters.</p>
+
+                        <a href="{% url 'recipe_list' %}"
+                           class="btn btn-outline-success">
+                            Clear Filters
+                        </a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-1">Faber-Ibbetson Family Cookbook</p>
+            <small>Made to be shared.</small>
+        </div>
+    </footer>
+
+
+    <!-- Theme toggle functionality -->
+    <script>
+        const page = document.body;
+        const button = document.getElementById('theme-toggle');
+
+        if (localStorage.getItem('theme') === 'light') {
+            page.classList.add('light-mode');
+        }
+
+        updateButton();
+
+        function toggleTheme() {
+            page.classList.toggle('light-mode');
+
+            const theme = page.classList.contains('light-mode')
+                ? 'light'
+                : 'dark';
+
+            localStorage.setItem('theme', theme);
+            updateButton();
+        }
+
+        function updateButton() {
+            button.textContent = page.classList.contains('light-mode')
+                ? 'Switch to Dark Mode'
+                : 'Switch to Light Mode';
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
